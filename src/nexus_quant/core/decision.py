@@ -2,7 +2,7 @@
 from nexus_quant.models import Action, AgentEvidence, Direction, TradeDecision
 
 class DecisionEngine:
-    def __init__(self, minimum_confidence: float = 0.65, estimated_round_trip_cost: float = 0.002):
+    def __init__(self, minimum_confidence: float = 0.65, estimated_round_trip_cost: float = 0.003):
         self.minimum_confidence = minimum_confidence
         self.estimated_round_trip_cost = estimated_round_trip_cost
 
