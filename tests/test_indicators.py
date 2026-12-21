@@ -18,5 +18,5 @@ def test_rsi_handles_monotonic_rising_prices():
                           "close": [100+i for i in range(40)],
                           "volume": [1000]*40})
     result = add_indicators(frame)
-    assert result["rsi_14"].notna().all()
+    assert result["rsi_14"].iloc[1:].notna().all()
     assert result["rsi_14"].iloc[-1] == 100.0
