@@ -19,7 +19,11 @@ def add_indicators(frame: pd.DataFrame) -> pd.DataFrame:
     gains = delta.clip(lower=0).ewm(alpha=1 / 14, adjust=False).mean()
     losses = (-delta.clip(upper=0)).ewm(alpha=1 / 14, adjust=False).mean()
     relative_strength = gains / losses.replace(0, float("nan"))
-    result["rsi_14"] = 100 - (100 / (1 + relative_strength))
+    rsi = 100 - (100 / (1 + relative_strength))
+    rsi = rsi.mask((losses == 0) & (gains > 0), 100.0)
+    rsi = rsi.mask((gains == 0) & (losses > 0), 0.0)
+    rsi = rsi.mask((gains == 0) & (losses == 0), 50.0)
+    result["rsi_14"] = rsi
     result["volume_sma_20"] = result["volume"].astype(float).rolling(20).mean()
     previous_close = close.shift(1)
     true_range = pd.concat(
